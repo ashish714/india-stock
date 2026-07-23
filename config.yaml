@@ -1,0 +1,62 @@
+# india-stock bot configuration
+
+capital: 100000            # total paper capital (INR) allocated across all bots
+daily_target: 1000         # profit target per day, in INR (stops all bots once hit)
+max_daily_loss: 600        # max daily loss, in INR (circuit breaker, stops all bots)
+risk_per_trade_pct: 1.0    # % of capital risked (stop-loss distance) per trade
+max_trades_per_bot_per_day: 4
+min_price: 50               # skip illiquid penny stocks
+mode: paper                 # paper | live  (live requires a real Broker implementation)
+
+watchlist:
+  - RELIANCE.NS
+  - TCS.NS
+  - INFY.NS
+  - HDFCBANK.NS
+  - ICICIBANK.NS
+  - SBIN.NS
+  - TATAMOTORS.NS
+  - AXISBANK.NS
+  - LT.NS
+  - ITC.NS
+
+index_symbol: "^NSEI"        # Nifty 50
+bank_index_symbol: "^NSEBANK" # Bank Nifty
+
+# Used for pre-market / overnight bias (US close, Asia session, crude, USDINR)
+international_symbols:
+  sp500: "^GSPC"
+  dow: "^DJI"
+  nasdaq: "^IXIC"
+  nikkei: "^N225"
+  hangseng: "^HSI"
+  ftse: "^FTSE"
+  crude_oil: "CL=F"
+  usdinr: "USDINR=X"
+
+news_feeds:
+  - name: "Reuters Business"
+    url: "https://feeds.reuters.com/reuters/businessNews"
+  - name: "Economic Times Markets"
+    url: "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"
+  - name: "Moneycontrol Markets"
+    url: "https://www.moneycontrol.com/rss/marketreports.xml"
+  - name: "CNBC World Markets"
+    url: "https://www.cnbc.com/id/100727362/device/rss/rss.html"
+  - name: "Livemint Markets"
+    url: "https://www.livemint.com/rss/markets"
+
+strategies:
+  orb_breakout: true
+  mean_reversion: true
+  order_flow_imbalance: true
+  news_sentiment: true
+  gap_and_go: true
+
+market_hours:
+  open: "09:15"
+  close: "15:30"
+  timezone: "Asia/Kolkata"
+
+db_path: "data/trades.db"
+poll_interval_seconds: 60

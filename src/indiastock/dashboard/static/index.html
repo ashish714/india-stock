@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>india-stock · paper trading desk</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div class="viz-root">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">₹</span>
+      <div>
+        <h1>india-stock</h1>
+        <p class="muted">NSE day-trading bots · paper desk</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="mode-badge" class="badge">paper</span>
+      <span id="updated-at" class="muted small">--</span>
+    </div>
+  </header>
+
+  <div id="status-banner" class="banner hidden"></div>
+
+  <section class="tiles" id="tiles">
+    <div class="tile">
+      <span class="tile-label">Realized P&amp;L today</span>
+      <span class="tile-value" id="tile-pnl-today">₹0</span>
+      <span class="tile-sub" id="tile-pnl-today-sub">target ₹0</span>
+    </div>
+    <div class="tile">
+      <span class="tile-label">Open positions</span>
+      <span class="tile-value" id="tile-open">0</span>
+      <span class="tile-sub">live paper trades</span>
+    </div>
+    <div class="tile">
+      <span class="tile-label">Closed trades</span>
+      <span class="tile-value" id="tile-closed">0</span>
+      <span class="tile-sub" id="tile-winrate">win rate --</span>
+    </div>
+    <div class="tile">
+      <span class="tile-label">All-time P&amp;L</span>
+      <span class="tile-value" id="tile-total-pnl">₹0</span>
+      <span class="tile-sub" id="tile-capital">capital ₹0</span>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Equity curve</h2>
+        <span class="muted small">cumulative realized P&amp;L, closed trades</span>
+      </div>
+      <div class="chart-wrap" id="equity-chart"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Performance by bot</h2>
+        <span class="muted small">realized P&amp;L per strategy</span>
+      </div>
+      <div id="strategy-legend" class="legend"></div>
+      <div class="chart-wrap" id="strategy-chart"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Open positions</h2>
+      <span class="muted small" id="positions-count">0 positions</span>
+    </div>
+    <div class="table-wrap">
+      <table id="positions-table">
+        <thead>
+          <tr>
+            <th>Symbol</th><th>Bot</th><th>Side</th><th>Qty</th>
+            <th>Entry</th><th>LTP</th><th>SL</th><th>Target</th>
+            <th>Unrealized</th><th>Opened</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="empty-state" id="positions-empty">No open positions right now.</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Closed trades</h2>
+      <span class="muted small" id="trades-count">0 trades (newest first)</span>
+    </div>
+    <div class="table-wrap">
+      <table id="trades-table">
+        <thead>
+          <tr>
+            <th>Symbol</th><th>Bot</th><th>Side</th><th>Qty</th>
+            <th>Entry</th><th>Exit</th><th>P&amp;L</th><th>Exit reason</th>
+            <th>Mode</th><th>Closed</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="empty-state" id="trades-empty">No closed trades yet - run the backtester or start the live runner.</div>
+    </div>
+  </section>
+
+  <footer class="footer muted small">
+    Paper trading simulation only - no real orders are placed. Educational use;
+    not investment advice. Auto-refreshes every 15s.
+  </footer>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
