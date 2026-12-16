@@ -157,19 +157,44 @@ main { position: relative; z-index: 2; }
 .progress b { display: block; height: 100%; width: 100%; background: currentColor; transform-origin: left; transform: scaleX(0); }
 
 /* Swap chapter */
-.look { margin-top: 22px; display: grid; gap: 4px; }
-.look__tag { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .65; }
-.look__name { font-family: var(--serif); font-size: 22px; }
+/* "Now on" card: the single current look */
+.nowon {
+  margin-top: 26px; display: flex; align-items: center; gap: 18px;
+  padding: 14px 22px 14px 14px; border-radius: 999px; width: max-content; max-width: 100%;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.nowon__swatch {
+  flex: none; width: 58px; height: 58px; border-radius: 50%;
+  background-size: cover; background-position: center;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.12);
+}
+.nowon__text { display: grid; gap: 2px; min-width: 190px; }
+.nowon__tag { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .62; }
+.nowon__name { display: block; overflow: hidden; font-family: var(--serif); font-size: 26px; line-height: 1.2; }
+.nowon__name span { display: inline-block; }
+.nowon__price { font-size: 15px; font-weight: 500; opacity: .8; }
+.nowon__nav { margin-top: 16px; display: flex; align-items: center; gap: 14px; }
+.nowon__count { font-size: 12px; font-weight: 600; letter-spacing: .14em; min-width: 62px; text-align: center; }
+.arrow {
+  width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
+  font: inherit; font-size: 17px; color: inherit; background: transparent;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.arrow:hover { border-color: currentColor; transform: scale(1.06); }
+.arrow:active { transform: scale(.94); }
+
 .swatches { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 9px; }
 .swatches li { padding: 0; }
 .swatches button {
   display: block; width: 28px; height: 28px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
   background-size: cover; background-position: center;
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,.15), 0 2px 6px rgba(0,0,0,.12);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.14);
   transition: transform .35s cubic-bezier(.3,1.6,.5,1), box-shadow .3s;
 }
 .swatches button:hover { transform: scale(1.15); }
-.swatches button.is-active { transform: scale(1.25); box-shadow: inset 0 0 0 1px rgba(0,0,0,.15), 0 0 0 2px rgba(255,255,255,.9), 0 0 0 3.5px currentColor; }
+.swatches button.is-active { transform: scale(1.18); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 2px #fff, 0 0 0 3.5px #111; }
 
 /* Specs */
 .specs { margin: 22px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 26px; max-width: 380px; }
@@ -266,6 +291,11 @@ body.no-webgl .story { background: url(../assets/img/clip-on-collection.webp) ri
   .lede { margin-top: 12px; font-size: 14.5px; }
   .progress { display: none; }
   .backtext { font-size: 26vw; top: 30%; }
+  .nowon { margin-top: 16px; padding: 10px 18px 10px 10px; gap: 14px; }
+  .nowon__swatch { width: 46px; height: 46px; }
+  .nowon__name { font-size: 21px; }
+  .nowon__text { min-width: 0; }
+  .nowon__nav { margin-top: 12px; }
   .specs { gap: 10px 18px; margin-top: 16px; }
   .specs dd { font-size: 18px; }
   .studio { left: 12px; right: 12px; width: auto; bottom: 12px; padding: 14px 16px; border-radius: 20px; }

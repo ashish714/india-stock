@@ -173,22 +173,33 @@ if (renderer) {
 // ---------------------------------------------------------------------------
 // Looks: swatches, labels, instant clicks
 // ---------------------------------------------------------------------------
+// One flat swatch style, used by the studio swatches and the "now on" card
+function swatchCss(l) {
+  if (l.texture) {
+    const tiled = l.texture.wrapS === THREE.RepeatWrapping;
+    return `url(${l.texture.image.toDataURL('image/png')}) center / ${tiled ? '220%' : 'cover'}`;
+  }
+  return l.sun ? 'linear-gradient(160deg, #3a2c1f 0%, #120c06 100%)' : l.color;
+}
+for (const l of looks) l.swatch = swatchCss(l);
+
 const swatchSets = $$('[data-swatches]').map(list => looks.map((l, i) => {
   const li = document.createElement('li');
   const b = document.createElement('button');
   b.type = 'button';
   b.title = l.name;
   b.setAttribute('aria-label', l.name);
-  if (l.texture) {
-    b.style.backgroundImage = `url(${l.texture.image.toDataURL('image/png')})`;
-    b.style.backgroundSize = l.texture.wrapS === THREE.RepeatWrapping ? '200%' : 'cover';
-  } else {
-    b.style.background = l.sun ? 'radial-gradient(circle at 35% 35%, #6b5a45, #120c06 70%)' : l.color;
-  }
+  b.style.background = l.swatch;
   b.addEventListener('click', () => pickLook(i));
   li.appendChild(b);
   list.appendChild(li);
   return b;
+}));
+
+// Arrows on the "now on" card step through the looks
+$$('[data-step]').forEach(btn => btn.addEventListener('click', () => {
+  const cur = shownLook < 0 ? 0 : shownLook;
+  pickLook((cur + Number(btn.dataset.step) + looks.length) % looks.length);
 }));
 
 let shownLook = -1;
@@ -197,9 +208,16 @@ function showLook(i) {
   shownLook = i;
   const l = looks[i];
   applyLook(mats.clip, mats.sunLens, l);
-  $('#lookName').textContent = l.name;
+  const nameEl = $('#lookName');
+  nameEl.textContent = l.name;
   $('#lookTag').textContent = l.tag;
   $('#lookPrice').textContent = rupees(l.price);
+  $('#lookCount').textContent = `${String(i + 1).padStart(2, '0')} / ${String(looks.length).padStart(2, '0')}`;
+  $('#lookSwatch').style.background = l.swatch;
+  if (!reduceMotion) {
+    gsap.fromTo(nameEl, { yPercent: 105 }, { yPercent: 0, duration: 0.55, ease: 'power3.out', overwrite: true });
+    gsap.fromTo('#lookSwatch', { scale: 0.6, rotate: -60 }, { scale: 1, rotate: 0, duration: 0.6, ease: 'back.out(2)', overwrite: true });
+  }
   backtext.textContent = l.name.replace(' Clip-On', '');
   swatchSets.forEach(set => set.forEach((b, k) => b.classList.toggle('is-active', k === i)));
   updateStudio();
@@ -473,7 +491,8 @@ function render() {
   showLook(cfg.look ?? sIdx);
 
   // Flip animation: from a click (cfg.flip) or from scrolling between looks
-  const frac = cfg.flip > 0 ? cfg.flip : S.swap - Math.floor(S.swap + 1e-4);
+  // (a clicked look sits flat until the scroll moves on to another look)
+  const frac = cfg.flip > 0 ? cfg.flip : cfg.look !== null ? 0 : S.swap - Math.floor(S.swap + 1e-4);
   const flipping = frac > 1e-3 && frac < 1;
   const flip = flipping ? Math.sin(frac * Math.PI) : 0;
 

@@ -79,11 +79,20 @@
       <article class="chapter chapter--swap" data-chapter="4">
         <p class="kicker">04 — The swap</p>
         <h2 class="display">Same frame.<br><em>New mood.</em></h2>
-        <div class="look">
-          <span class="look__tag" id="lookTag">Gradient</span>
-          <span class="look__name"><span id="lookName">Lime Fade</span> · <span id="lookPrice">₹799</span></span>
+        <!-- One look at a time: the clip-on that's on the glasses right now -->
+        <div class="nowon" aria-live="polite">
+          <span class="nowon__swatch" id="lookSwatch"></span>
+          <div class="nowon__text">
+            <span class="nowon__tag" id="lookTag">Gradient</span>
+            <span class="nowon__name"><span id="lookName">Lime Fade</span></span>
+            <span class="nowon__price" id="lookPrice">₹799</span>
+          </div>
         </div>
-        <ul class="swatches" data-swatches aria-label="Clip-on looks"></ul>
+        <div class="nowon__nav">
+          <button type="button" class="arrow" data-step="-1" aria-label="Previous look">←</button>
+          <span class="nowon__count" id="lookCount">02 / 09</span>
+          <button type="button" class="arrow" data-step="1" aria-label="Next look">→</button>
+        </div>
       </article>
 
       <article class="chapter" data-chapter="5">
