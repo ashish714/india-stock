@@ -55,7 +55,7 @@ const S = {
   clip: 0, burst: 0, magnet: 0, swap: 0, sway: 0, explode: 0,
   dark: 1, dust: 0.8, shadow: 0, backtext: 0,
 };
-const cfg = { shape: 0, look: null, flip: 0, dragY: 0, vel: 0 };
+const cfg = { shape: 0, look: null, from: 0, fill: 0, dragY: 0, vel: 0 };
 const exit = { v: 0 };
 const intro = { v: reduceMotion ? 1 : 0 };
 const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -99,6 +99,31 @@ const mats = {
   magnet: new THREE.MeshStandardMaterial({ color: '#c9ccd2', metalness: 1, roughness: 0.25, emissive: '#9ad7b7', emissiveIntensity: 0 }),
   glow: new THREE.SpriteMaterial({ map: glowTex, color: '#9ad7b7', transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }),
 };
+
+// Liquid fill: the incoming look rises through the clip-on from the bottom up,
+// with a wavy, slightly bright surface, the way the drink fills the glass in the reference.
+const FILL = { uLevel: { value: -99 }, uTime: { value: 0 }, uAmp: { value: 0 } };
+function liquid(mat) {
+  mat.polygonOffset = true;
+  mat.polygonOffsetFactor = -2;
+  mat.polygonOffsetUnits = -2;
+  mat.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, FILL);
+    sh.vertexShader = 'varying vec3 vFillPos;\n' + sh.vertexShader.replace(
+      '#include <begin_vertex>', '#include <begin_vertex>\n  vFillPos = position;');
+    sh.fragmentShader = 'uniform float uLevel;\nuniform float uTime;\nuniform float uAmp;\nvarying vec3 vFillPos;\n' + sh.fragmentShader
+      .replace('void main() {', `void main() {
+  float fillSurf = uLevel + (sin(vFillPos.x * 1.7 + uTime * 4.0) + 0.5 * sin(vFillPos.x * 3.9 - uTime * 2.6)) * uAmp;
+  if (vFillPos.y > fillSurf) discard;`)
+      .replace('#include <dithering_fragment>', `#include <dithering_fragment>
+  gl_FragColor.rgb += smoothstep(0.22, 0.0, fillSurf - vFillPos.y) * 0.22;`);
+  };
+  mat.customProgramCacheKey = () => 'liquid';
+  return mat;
+}
+mats.clipFill = liquid(mats.clip.clone());
+mats.sunFill = liquid(mats.sunLens.clone());
+mats.stream = new THREE.MeshPhysicalMaterial({ color: '#ff6a13', roughness: 0.08, clearcoat: 1, transparent: true, opacity: 0.94 });
 
 const pivot = new THREE.Group();   // position + scale
 const spin = new THREE.Group();    // scroll, mouse and drag rotation
@@ -181,7 +206,16 @@ function swatchCss(l) {
   }
   return l.sun ? 'linear-gradient(160deg, #3a2c1f 0%, #120c06 100%)' : l.color;
 }
-for (const l of looks) l.swatch = swatchCss(l);
+function avgColor(l) {
+  if (!l.texture) return l.sun ? '#2a1d12' : l.color;
+  const c = document.createElement('canvas');
+  c.width = c.height = 1;
+  const g = c.getContext('2d');
+  g.drawImage(l.texture.image, 0, 0, 1, 1);
+  const [r, gg, b] = g.getImageData(0, 0, 1, 1).data;
+  return `rgb(${r}, ${gg}, ${b})`;
+}
+for (const l of looks) { l.swatch = swatchCss(l); l.avg = avgColor(l); }
 
 const swatchSets = $$('[data-swatches]').map(list => looks.map((l, i) => {
   const li = document.createElement('li');
@@ -207,7 +241,6 @@ function showLook(i) {
   if (i === shownLook) return;
   shownLook = i;
   const l = looks[i];
-  applyLook(mats.clip, mats.sunLens, l);
   const nameEl = $('#lookName');
   nameEl.textContent = l.name;
   $('#lookTag').textContent = l.tag;
@@ -225,17 +258,32 @@ function showLook(i) {
 
 const scrollLook = () => Math.min(looks.length - 1, Math.round(S.swap));
 
-// Clicking a swatch flips the clip-on to that look right away
-let flipTween = null;
+// Which look sits on the clip-on, and which one is pouring in over it
+let baseLook = -1, fillLook = -1;
+function setBase(i) {
+  if (i === baseLook) return;
+  baseLook = i;
+  applyLook(mats.clip, mats.sunLens, looks[i]);
+}
+function setFill(i) {
+  if (i === fillLook) return;
+  fillLook = i;
+  applyLook(mats.clipFill, mats.sunFill, looks[i]);
+  mats.stream.color.set(looks[i].avg);
+}
+
+// Clicking a swatch pours that look into the clip-on right away
+let fillTween = null;
 function pickLook(i) {
-  if (i === (cfg.look ?? scrollLook()) && !flipTween?.isActive()) return;
-  flipTween?.kill();
-  let swapped = false;
-  cfg.flip = 0.001;
-  flipTween = gsap.to(cfg, {
-    flip: 1, duration: reduceMotion ? 0.01 : 0.85, ease: 'power2.inOut',
-    onUpdate: () => { if (!swapped && cfg.flip >= 0.5) { swapped = true; cfg.look = i; } },
-    onComplete: () => { cfg.flip = 0; cfg.look = i; },
+  const current = cfg.look ?? scrollLook();
+  if (i === current && !fillTween?.isActive()) return;
+  fillTween?.kill();
+  cfg.from = current;              // whatever is showing now becomes the old colour
+  cfg.look = i;
+  cfg.fill = 0.001;
+  fillTween = gsap.to(cfg, {
+    fill: 1, duration: reduceMotion ? 0.01 : 1.6, ease: 'power1.inOut',
+    onComplete: () => { cfg.fill = 0; },
   });
   // The page follows the look, chameleon style
   const l = looks[i];
@@ -351,7 +399,7 @@ tl.to(S, { magnet: 0, duration: 0.2 }, START[3] + 0.6);
 tl.fromTo(S, { burst: 0 }, { burst: 1, duration: 0.5, ease: 'power1.out' }, START[3] + 0.64);
 tl.fromTo('.click', { scale: 0.5, rotate: -10, autoAlpha: 0 }, { scale: 1, rotate: 0, autoAlpha: 1, duration: 0.25, ease: 'back.out(3)' }, START[3] + 0.64);
 
-// 4. The swap: flip through the looks; backdrop and giant name follow
+// 4. The swap: each look pours in over the last; backdrop and giant name follow
 sceneAt(looks[SWAP_FROM], START[4] - 0.2, 0.3);
 tl.to(S, { sway: 1, camZ: 33, duration: DUR[4], ease: 'none' }, START[4]);
 tl.to(S, { backtext: 1, duration: 0.3 }, START[4] - 0.1);
@@ -486,15 +534,32 @@ function render() {
 
   // Which look is on: the scroll decides, unless a swatch was clicked since
   const sIdx = scrollLook();
-  if (lastScrollLook !== null && sIdx !== lastScrollLook && cfg.flip === 0) cfg.look = null;
+  if (lastScrollLook !== null && sIdx !== lastScrollLook && cfg.fill === 0) cfg.look = null;
   lastScrollLook = sIdx;
   showLook(cfg.look ?? sIdx);
 
-  // Flip animation: from a click (cfg.flip) or from scrolling between looks
-  // (a clicked look sits flat until the scroll moves on to another look)
-  const frac = cfg.flip > 0 ? cfg.flip : cfg.look !== null ? 0 : S.swap - Math.floor(S.swap + 1e-4);
-  const flipping = frac > 1e-3 && frac < 1;
-  const flip = flipping ? Math.sin(frac * Math.PI) : 0;
+  // Fill level 0..1: from a click (cfg.fill) or from scrolling between two looks
+  let level01 = 0;
+  if (cfg.look !== null) {
+    if (cfg.fill > 0) { setBase(cfg.from); setFill(cfg.look); level01 = cfg.fill; }
+    else setBase(cfg.look);
+  } else {
+    const k = Math.min(looks.length - 1, Math.floor(S.swap + 1e-4));
+    const frac = S.swap - k;
+    setBase(k);
+    if (frac > 1e-3 && k + 1 < looks.length) { setFill(k + 1); level01 = frac; }
+  }
+  const pouring = level01 > 0 && level01 < 1;
+  const [lo, hi] = [Math.min(square.fillRange[0], cat.fillRange[0]), Math.max(square.fillRange[1], cat.fillRange[1])];
+  const surface = lo + (hi - lo) * smooth(level01);
+  FILL.uLevel.value = pouring ? surface : -99;
+  FILL.uAmp.value = 0.17 * Math.sin(Math.PI * level01);
+  // Old sunglasses lenses drain away as a clear look pours in
+  if (baseLook >= 0 && looks[baseLook].sun) {
+    const draining = pouring && !looks[fillLook].sun;
+    mats.sunLens.opacity = 0.82 * (draining ? 1 - smooth(level01) : 1);
+  }
+  FILL.uTime.value = t;
 
   const sh = smooth(clamp01(cfg.shape));
   rigs.forEach((g, i) => {
@@ -505,8 +570,18 @@ function render() {
 
     const lift = S.clip;
     g.clip.visible = lift < 0.995;
-    g.clip.position.set(0, lift * 15 + S.explode * 0.7 + flip * 0.5, g.clipRestZ + lift * 3 + S.explode * 3.4 + flip * 3.6);
-    g.clip.rotation.set(-lift * 0.9 + (flipping ? frac * Math.PI * 2 : 0), 0, lift * 0.35);
+    g.clip.position.set(0, lift * 15 + S.explode * 0.7, g.clipRestZ + lift * 3 + S.explode * 3.4);
+    g.clip.rotation.set(-lift * 0.9, 0, lift * 0.35);
+
+    // The pouring stream: falls from above onto the rising surface, then breaks off
+    g.stream.visible = pouring && g.group.visible;
+    if (g.stream.visible) {
+      const bottom = surface;
+      const top = 18 - (18 - bottom) * smooth(clamp01((level01 - 0.8) / 0.2));
+      const r = 0.13 + 0.025 * Math.sin(t * 22) + 0.04 * Math.sin(Math.PI * level01);
+      g.stream.position.y = (top + bottom) / 2;
+      g.stream.scale.set(r, Math.max(0.01, top - bottom), r);
+    }
 
     g.setFold(ex);
     g.magnets.forEach((m, j) => m.scale.setScalar(0.001 + S.magnet * (1.15 + 0.3 * Math.sin(t * 4 + j))));

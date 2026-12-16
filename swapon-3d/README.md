@@ -12,7 +12,7 @@ around it as you scroll.
 | 1 | One frame. Built to bend. | The top frame lifts off, leaving the base on a white studio sweep |
 | 2 | Magnets, hidden in the brow | Macro shot on dark green with glowing magnets and floating dust |
 | 3 | Hold it close. Click. | A clip-on drops in and snaps on with a ring pulse and sparks |
-| 4 | Same frame. New mood. | The clip-on flips through the looks. The backdrop and a giant name behind the glasses change with each one. Click a swatch to flip to it straight away. |
+| 4 | Same frame. New mood. | Each new look pours into the clip-on like liquid filling a glass: a stream drops in from above and the colour rises from the bottom with a wavy surface. The backdrop and a giant name behind the glasses change too. The ← → arrows (and the studio swatches) pour in a look on click. |
 | 5 | Made to fit flush | Exploded view with the real measurements |
 | 6 | Make it yours | Studio: pick Square / Cat Eye, Black / Clear and any clip-on; the 3D updates as you click, the price adds up, and you can drag to turn the glasses |
 

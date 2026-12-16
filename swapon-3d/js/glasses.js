@@ -183,6 +183,24 @@ export class Glasses {
       this.clip.add(sun);
     }
     this.clip.add(new THREE.Mesh(bridgeGeometry(bw + 0.05, bTop + 0.08, 1.4, 1.95, cDepth, cBevel), mats.clip));
+
+    // Liquid layer: the same clip-on shape in the incoming look, cut off above a
+    // rising "fill level" so the new colour pours in from the bottom up.
+    if (mats.clipFill) {
+      for (const m of [...this.clip.children]) {
+        const fill = new THREE.Mesh(m.geometry, m.material === mats.clip ? mats.clipFill : mats.sunFill);
+        fill.position.copy(m.position);
+        fill.renderOrder = m.renderOrder + 1;
+        this.clip.add(fill);
+      }
+      // The pouring stream, landing on the outer edge of the left rim
+      const sx = -(cx + Math.max(...clipOuterLocal.map(p => p.x)) - 0.45);
+      this.stream = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 16, 1, true), mats.stream);
+      this.stream.position.set(sx, 0, cDepth * 0.5);
+      this.stream.visible = false;
+      this.clip.add(this.stream);
+      this.fillRange = [Math.min(...clipOuterLocal.map(p => p.y)) - 0.15, Math.max(...clipOuterLocal.map(p => p.y)) + 0.15];
+    }
     this.clipRestZ = this.frontZ + cBevel + 0.03;
     this.clip.position.z = this.clipRestZ;
 
