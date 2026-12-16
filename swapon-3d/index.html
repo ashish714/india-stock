@@ -33,82 +33,99 @@
     <a class="btn btn--small" href="https://wearswapon.com/bundles">Build a kit</a>
   </header>
 
+  <!-- Layers, back to front: backdrop gradient, giant look name, 3D canvas, page, grain -->
+  <div class="backdrop" id="backdrop" aria-hidden="true">
+    <div class="backtext" id="backtext">Lime Fade</div>
+  </div>
   <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
 
   <main id="top">
     <!-- Pinned 3D story. Each chapter is a text panel; the timeline in main.js
          moves the glasses and swaps panels as you scroll. -->
     <section class="story" id="story">
-      <div class="progress" aria-hidden="true">
-        <span id="chapterNum">01</span><i></i><span id="chapterTotal">07</span>
+      <div class="hero-photo" id="heroPhoto">
+        <img src="assets/img/hero-sunset.webp" alt="Man in a blue sweater wearing Sunset Orange SwapON frames" fetchpriority="high">
       </div>
 
-      <article class="chapter" data-chapter="0">
+      <div class="progress" aria-hidden="true">
+        <span id="chapterNum">01</span><i><b id="progressBar"></b></i><span id="chapterTotal">07</span>
+      </div>
+
+      <article class="chapter chapter--hero" data-chapter="0">
         <p class="kicker">India’s first magnetic clip-on eyewear</p>
-        <h1 class="display">For every<br><em>version</em> of you.</h1>
-        <p class="lede">One base frame. Endless clip-on looks. Snap on a new top frame in seconds.</p>
-        <p class="hint"><span class="hint__dot"></span>Scroll to snap one on</p>
+        <h1 class="display display--hero">For every <em>version</em> of you.</h1>
+        <p class="hint"><span class="hint__dot"></span>Scroll</p>
       </article>
 
       <article class="chapter" data-chapter="1">
         <p class="kicker">01 — The base</p>
         <h2 class="display">One frame.<br>Built to <em>bend</em>.</h2>
-        <p class="lede">Lightweight TR90, the same material used in high-performance sports eyewear. Flexible, hypoallergenic, virtually unbreakable.</p>
+        <p class="lede">Pop the top frame off and this is what stays: lightweight TR90, flexible, hypoallergenic, virtually unbreakable.</p>
       </article>
 
       <article class="chapter" data-chapter="2">
         <p class="kicker">02 — The tech</p>
         <h2 class="display">Magnets,<br><em>hidden</em> in the brow.</h2>
-        <p class="lede">Precision neodymium magnets sit along the top rim. Strong enough for a full day, released with a gentle pinch at the corners.</p>
+        <p class="lede">Precision neodymium magnets along the top rim. Strong enough for a full day, released with a gentle pinch.</p>
       </article>
 
       <article class="chapter" data-chapter="3">
         <p class="kicker">03 — The snap</p>
         <h2 class="display">Hold it close.<br><em class="click">Click.</em></h2>
-        <p class="lede">The top frame finds its magnets and seats flush. No gaps, no wobble. About two seconds, no tools.</p>
+        <p class="lede">The top frame finds its magnets and seats flush. About two seconds, no tools.</p>
       </article>
 
       <article class="chapter chapter--swap" data-chapter="4">
         <p class="kicker">04 — The swap</p>
         <h2 class="display">Same frame.<br><em>New mood.</em></h2>
         <div class="look">
-          <span class="look__tag" id="lookTag">Solid colour</span>
-          <span class="look__name" id="lookName">Sunset Orange</span>
-          <span class="look__price" id="lookPrice">₹799</span>
+          <span class="look__tag" id="lookTag">Gradient</span>
+          <span class="look__name"><span id="lookName">Lime Fade</span> · <span id="lookPrice">₹799</span></span>
         </div>
-        <ul class="swatches" id="swatches" aria-label="Clip-on looks"></ul>
+        <ul class="swatches" data-swatches aria-label="Clip-on looks"></ul>
       </article>
 
       <article class="chapter" data-chapter="5">
         <p class="kicker">05 — The details</p>
         <h2 class="display">Made to<br><em>fit</em> flush.</h2>
         <dl class="specs">
-          <div><dt>Lens width</dt><dd>55 mm</dd></div>
-          <div><dt>Lens height</dt><dd>40 mm</dd></div>
+          <div><dt>Lens</dt><dd>55 × 40 mm</dd></div>
           <div><dt>Bridge</dt><dd>15–18 mm</dd></div>
-          <div><dt>Temple length</dt><dd>145 mm</dd></div>
+          <div><dt>Temples</dt><dd>145 mm</dd></div>
+          <div><dt>Lenses</dt><dd>UV400</dd></div>
         </dl>
-        <ul class="ticks">
-          <li>Blue-light-blocking lenses with UV400</li>
-          <li>Spring temples</li>
-          <li>Scratch-proof printed clip-ons</li>
-        </ul>
       </article>
 
-      <article class="chapter" data-chapter="6">
-        <p class="kicker">06 — The shapes</p>
-        <h2 class="display">Square or<br><em id="shapeName">Cat Eye</em>.</h2>
-        <p class="lede">Angular or upswept, both Series-T, both ₹2,299. Every clip-on is made for its matching base shape.</p>
-        <div class="finish" role="group" aria-label="Frame finish">
-          <span>Finish</span>
+      <article class="chapter chapter--studio" data-chapter="6">
+        <p class="kicker">06 — Your turn</p>
+        <h2 class="display">Make it<br><em>yours.</em></h2>
+        <p class="lede">Drag to turn it. Tap to change it.</p>
+      </article>
+
+      <div class="studio" id="studio">
+        <div class="studio__row">
+          <span class="studio__label">Shape</span>
+          <button type="button" class="chip is-active" data-shape="square">Square</button>
+          <button type="button" class="chip" data-shape="cat">Cat Eye</button>
+        </div>
+        <div class="studio__row">
+          <span class="studio__label">Finish</span>
           <button type="button" class="chip is-active" data-finish="black">Black</button>
           <button type="button" class="chip" data-finish="clear">Clear</button>
         </div>
-        <div class="cta-row">
-          <a class="btn" href="https://wearswapon.com/products/the-square">The Square</a>
-          <a class="btn btn--ghost" href="https://wearswapon.com/products/the-cat-eye">The Cat Eye</a>
+        <div class="studio__row studio__row--wrap">
+          <span class="studio__label">Clip-on</span>
+          <ul class="swatches" data-swatches aria-label="Clip-on looks"></ul>
         </div>
-      </article>
+        <div class="studio__total">
+          <div>
+            <span class="studio__name" id="studioName">The Square · Lime Fade</span>
+            <strong class="studio__price" id="studioPrice">₹3,098</strong>
+          </div>
+          <a class="btn" id="studioBuy" href="https://wearswapon.com/products/the-square">Shop this look</a>
+        </div>
+      </div>
     </section>
 
     <section class="gallery" id="gallery">

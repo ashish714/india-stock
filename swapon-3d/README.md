@@ -8,13 +8,13 @@ around it as you scroll.
 
 | # | Chapter | What happens |
 |---|---------|--------------|
-| 0 | For every version of you | The base frame spins in |
-| 1 | One frame. Built to bend. | It turns to face you (TR90 story) |
-| 2 | Magnets, hidden in the brow | The camera moves in, the page goes dark green, the magnets glow |
-| 3 | Hold it close. Click. | A clip-on drops in and snaps on with a pulse |
-| 4 | Same frame. New mood. | The clip-on flips through 9 looks, and the page colour follows each one, like the chameleon logo. Clicking a swatch jumps to that look. |
+| 0 | For every version of you | Full-screen campaign photo; scrolling zooms into the orange frames and hands over to the 3D glasses |
+| 1 | One frame. Built to bend. | The top frame lifts off, leaving the base on a white studio sweep |
+| 2 | Magnets, hidden in the brow | Macro shot on dark green with glowing magnets and floating dust |
+| 3 | Hold it close. Click. | A clip-on drops in and snaps on with a ring pulse and sparks |
+| 4 | Same frame. New mood. | The clip-on flips through the looks. The backdrop and a giant name behind the glasses change with each one. Click a swatch to flip to it straight away. |
 | 5 | Made to fit flush | Exploded view with the real measurements |
-| 6 | Square or Cat Eye | Square morphs into Cat Eye, with a Black / Clear finish toggle |
+| 6 | Make it yours | Studio: pick Square / Cat Eye, Black / Clear and any clip-on; the 3D updates as you click, the price adds up, and you can drag to turn the glasses |
 
 Then come the campaign photo gallery, the three bundles with prices, and the footer. Shop
 links go to the live wearswapon.com pages.
@@ -44,7 +44,8 @@ Then open http://localhost:8000.
 ## Editing
 
 - **Copy:** `index.html`, one `<article class="chapter">` per chapter.
-- **Looks, colours, prices:** the `LOOKS` list in `js/looks.js`.
+- **Looks, backdrop colours, prices:** the `LOOKS` list in `js/looks.js` (`bgA` is the backdrop centre, `bgB` the edge).
+- **Scene colours** for the non-swap chapters: `SCENES` in `js/main.js`.
 - **Pacing:** `DUR` in `js/main.js` (a bigger number means more scrolling for that chapter).
 - **Swapping in real product models:** replace the `Glasses` class with a glTF loaded through
   `GLTFLoader`, keeping the `base` and `clip` groups so the timeline still works.

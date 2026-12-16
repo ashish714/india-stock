@@ -111,18 +111,20 @@ const denim = () => texture(canvas(g => {
   }
 }), 2.0);
 
-// bg = page background, ink = text colour, dark = use the light logo
+// bgA = backdrop centre, bgB = backdrop edge, ink = text colour, dark = light logo/menu
 export const LOOKS = [
-  { name: 'Sunset Orange',  tag: 'Solid colour', price: '₹799',   color: '#ff6a13', bg: '#ffe2cc', ink: '#2a1206' },
-  { name: 'Lime Fade',      tag: 'Gradient',     price: '₹799',   map: () => gradient([[0, '#b9dc22'], [1, '#f1fbc4']], true), bg: '#eef6cf', ink: '#1d2a06' },
-  { name: 'Red Plaid',      tag: 'Pattern',      price: '₹799',   map: plaid, bg: '#f4d8d3', ink: '#2e0a0d' },
-  { name: 'Sunglasses Clip-On', tag: '3D & Sunglasses', price: '₹1,199', color: '#141414', sun: true, bg: '#e9e1d2', ink: '#1a140c' },
-  { name: 'Midnight Flame', tag: 'Limited edition', price: '₹799', map: () => gradient([[0, '#1d1650'], [0.5, '#7a1f9e'], [1, '#ff5a1f']]), bg: '#1b1530', ink: '#fbeee2', dark: true },
-  { name: 'Blue Gingham',   tag: 'Pattern',      price: '₹799',   map: gingham, bg: '#dce7f7', ink: '#0d1f45' },
-  { name: 'Daisy Dream',    tag: 'Pattern',      price: '₹799',   map: daisies, bg: '#ece4fb', ink: '#24133f' },
-  { name: 'Dark Denim',     tag: 'Limited edition', price: '₹799', map: denim, bg: '#d7deea', ink: '#0f1b33' },
-  { name: 'Bubblegum Pink', tag: 'Limited edition', price: '₹799', color: '#f39cc3', bg: '#fde1ee', ink: '#3a0c22' },
+  { name: 'Sunset Orange',  tag: 'Solid colour',    price: 799,  color: '#ff6a13', bgA: '#ffab6b', bgB: '#b8380a', ink: '#fff6ec', dark: true },
+  { name: 'Lime Fade',      tag: 'Gradient',        price: 799,  map: () => gradient([[0, '#b9dc22'], [1, '#f1fbc4']], true), bgA: '#fbffe6', bgB: '#b6d24e', ink: '#1d2a06' },
+  { name: 'Red Plaid',      tag: 'Pattern',         price: 799,  map: plaid, bgA: '#f47a68', bgB: '#6e1010', ink: '#fff1ec', dark: true },
+  { name: 'Sunglasses Clip-On', tag: '3D & Sunglasses', price: 1199, color: '#141414', sun: true, bgA: '#fbeed3', bgB: '#c29a5c', ink: '#24180a' },
+  { name: 'Midnight Flame', tag: 'Limited edition', price: 799,  map: () => gradient([[0, '#1d1650'], [0.5, '#7a1f9e'], [1, '#ff5a1f']]), bgA: '#5a2a7e', bgB: '#0b0619', ink: '#fbeee2', dark: true },
+  { name: 'Blue Gingham',   tag: 'Pattern',         price: 799,  map: gingham, bgA: '#f1f6ff', bgB: '#86a8e0', ink: '#0d1f45' },
+  { name: 'Daisy Dream',    tag: 'Pattern',         price: 799,  map: daisies, bgA: '#f8f3ff', bgB: '#b49be6', ink: '#24133f' },
+  { name: 'Dark Denim',     tag: 'Limited edition', price: 799,  map: denim, bgA: '#6c88b8', bgB: '#121d33', ink: '#eef3fb', dark: true },
+  { name: 'Bubblegum Pink', tag: 'Limited edition', price: 799,  color: '#f39cc3', bgA: '#fff0f6', bgB: '#ec86b4', ink: '#3a0c22' },
 ];
+
+export const rupees = n => '₹' + n.toLocaleString('en-IN');
 
 export function buildLooks() {
   for (const l of LOOKS) l.texture = l.map ? l.map() : null;
