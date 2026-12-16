@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SwapON® | One frame. Endless looks.</title>
+  <meta name="description" content="SwapON is India's first magnetic clip-on eyewear brand: one base frame, endless clip-on looks. Snap on a new top frame in seconds.">
+  <meta name="theme-color" content="#f3eee5">
+  <link rel="icon" type="image/png" href="assets/img/logo-green.png">
+  <link rel="preload" href="assets/fonts/libre-baskerville-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fredoka-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/lenis.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="loader" id="loader" aria-hidden="true">
+    <img src="assets/img/logo-green.png" alt="" width="90">
+    <div class="loader__bar"><span id="loaderBar"></span></div>
+  </div>
+
+  <header class="nav">
+    <a class="nav__brand" href="#top" aria-label="SwapON home">
+      <img class="nav__logo nav__logo--green" src="assets/img/logo-green.png" alt="">
+      <img class="nav__logo nav__logo--cream" src="assets/img/logo-cream.png" alt="">
+      <span>SwapON<sup>®</sup></span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="https://wearswapon.com/shop/base-frames">Frames</a>
+      <a href="https://wearswapon.com/shop/top-frames">ON’s</a>
+      <a href="#bundles">Bundles</a>
+      <a href="https://wearswapon.com/about">About</a>
+    </nav>
+    <a class="btn btn--small" href="https://wearswapon.com/bundles">Build a kit</a>
+  </header>
+
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <main id="top">
+    <!-- Pinned 3D story. Each chapter is a text panel; the timeline in main.js
+         moves the glasses and swaps panels as you scroll. -->
+    <section class="story" id="story">
+      <div class="progress" aria-hidden="true">
+        <span id="chapterNum">01</span><i></i><span id="chapterTotal">07</span>
+      </div>
+
+      <article class="chapter" data-chapter="0">
+        <p class="kicker">India’s first magnetic clip-on eyewear</p>
+        <h1 class="display">For every<br><em>version</em> of you.</h1>
+        <p class="lede">One base frame. Endless clip-on looks. Snap on a new top frame in seconds.</p>
+        <p class="hint"><span class="hint__dot"></span>Scroll to snap one on</p>
+      </article>
+
+      <article class="chapter" data-chapter="1">
+        <p class="kicker">01 — The base</p>
+        <h2 class="display">One frame.<br>Built to <em>bend</em>.</h2>
+        <p class="lede">Lightweight TR90, the same material used in high-performance sports eyewear. Flexible, hypoallergenic, virtually unbreakable.</p>
+      </article>
+
+      <article class="chapter" data-chapter="2">
+        <p class="kicker">02 — The tech</p>
+        <h2 class="display">Magnets,<br><em>hidden</em> in the brow.</h2>
+        <p class="lede">Precision neodymium magnets sit along the top rim. Strong enough for a full day, released with a gentle pinch at the corners.</p>
+      </article>
+
+      <article class="chapter" data-chapter="3">
+        <p class="kicker">03 — The snap</p>
+        <h2 class="display">Hold it close.<br><em class="click">Click.</em></h2>
+        <p class="lede">The top frame finds its magnets and seats flush. No gaps, no wobble. About two seconds, no tools.</p>
+      </article>
+
+      <article class="chapter chapter--swap" data-chapter="4">
+        <p class="kicker">04 — The swap</p>
+        <h2 class="display">Same frame.<br><em>New mood.</em></h2>
+        <div class="look">
+          <span class="look__tag" id="lookTag">Solid colour</span>
+          <span class="look__name" id="lookName">Sunset Orange</span>
+          <span class="look__price" id="lookPrice">₹799</span>
+        </div>
+        <ul class="swatches" id="swatches" aria-label="Clip-on looks"></ul>
+      </article>
+
+      <article class="chapter" data-chapter="5">
+        <p class="kicker">05 — The details</p>
+        <h2 class="display">Made to<br><em>fit</em> flush.</h2>
+        <dl class="specs">
+          <div><dt>Lens width</dt><dd>55 mm</dd></div>
+          <div><dt>Lens height</dt><dd>40 mm</dd></div>
+          <div><dt>Bridge</dt><dd>15–18 mm</dd></div>
+          <div><dt>Temple length</dt><dd>145 mm</dd></div>
+        </dl>
+        <ul class="ticks">
+          <li>Blue-light-blocking lenses with UV400</li>
+          <li>Spring temples</li>
+          <li>Scratch-proof printed clip-ons</li>
+        </ul>
+      </article>
+
+      <article class="chapter" data-chapter="6">
+        <p class="kicker">06 — The shapes</p>
+        <h2 class="display">Square or<br><em id="shapeName">Cat Eye</em>.</h2>
+        <p class="lede">Angular or upswept, both Series-T, both ₹2,299. Every clip-on is made for its matching base shape.</p>
+        <div class="finish" role="group" aria-label="Frame finish">
+          <span>Finish</span>
+          <button type="button" class="chip is-active" data-finish="black">Black</button>
+          <button type="button" class="chip" data-finish="clear">Clear</button>
+        </div>
+        <div class="cta-row">
+          <a class="btn" href="https://wearswapon.com/products/the-square">The Square</a>
+          <a class="btn btn--ghost" href="https://wearswapon.com/products/the-cat-eye">The Cat Eye</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <div class="gallery__head">
+        <p class="kicker">Worn by you</p>
+        <h2 class="display">Match a mood,<br><em>not just</em> an outfit.</h2>
+      </div>
+      <div class="gallery__track" id="track">
+        <figure><img src="assets/img/sunset-orange.webp" alt="Man in a blue sweater wearing Sunset Orange clip-on frames" loading="lazy"><figcaption>Sunset Orange</figcaption></figure>
+        <figure><img src="assets/img/lime-fade.webp" alt="Man in a striped shirt wearing Lime Fade clip-on frames" loading="lazy"><figcaption>Lime Fade</figcaption></figure>
+        <figure><img src="assets/img/purple-paper-look.webp" alt="Collage of a woman wearing purple frames" loading="lazy"><figcaption>Something denim?</figcaption></figure>
+        <figure><img src="assets/img/clip-on-collection.webp" alt="Woman holding a stack of colourful clip-on frames" loading="lazy"><figcaption>The whole collection</figcaption></figure>
+        <figure class="wide"><img src="assets/img/picnic.jpg" alt="Illustration of a couple at a picnic wearing gingham and red frames" loading="lazy"><figcaption>Office to rooftop, one case</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="bundles" id="bundles">
+      <div class="bundles__head">
+        <p class="kicker">Build your bundle</p>
+        <h2 class="display">How many<br><em>looks</em> today?</h2>
+      </div>
+      <div class="bundles__grid">
+        <a class="card" href="https://wearswapon.com/bundles">
+          <span class="card__num">01</span>
+          <h3>The Essential</h3>
+          <p>1 Frame · 1 Clip-on</p>
+          <p class="card__price"><s>₹2,999</s> ₹2,799</p>
+          <span class="card__save">Save ₹200</span>
+        </a>
+        <a class="card" href="https://wearswapon.com/bundles">
+          <span class="card__num">02</span>
+          <h3>The Pair</h3>
+          <p>1 Frame · 2 Clip-ons</p>
+          <p class="card__price"><s>₹3,699</s> ₹3,399</p>
+          <span class="card__save">Save ₹300</span>
+        </a>
+        <a class="card card--hero" href="https://wearswapon.com/bundles">
+          <span class="card__num">03</span>
+          <span class="card__flag">Goodies included</span>
+          <h3>The Starter Kit</h3>
+          <p>1 Frame · 3 Clip-ons</p>
+          <p class="card__price"><s>₹4,399</s> ₹3,999</p>
+          <span class="card__save">Save ₹400</span>
+        </a>
+      </div>
+      <p class="bundles__note">Flat ₹150 off ‘ON’ your first order · Free standard shipping across India</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__tag">Eyewear that changes <em>with you.</em></p>
+    <div class="footer__cols">
+      <div><h4>Shop</h4><a href="https://wearswapon.com/shop/base-frames">Base Frames</a><a href="https://wearswapon.com/shop/top-frames">Top Frames</a><a href="https://wearswapon.com/bundles">Bundles</a></div>
+      <div><h4>Help</h4><a href="https://wearswapon.com/faq">FAQ</a><a href="https://wearswapon.com/shipping">Shipping &amp; Returns</a><a href="https://wearswapon.com/contact">Contact</a></div>
+      <div><h4>About</h4><a href="https://wearswapon.com/about">Our story</a><a href="https://wearswapon.com/blog">Blog</a></div>
+    </div>
+    <p class="footer__legal">© 2026 SwapON®. All rights reserved.</p>
+  </footer>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
